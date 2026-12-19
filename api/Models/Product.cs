@@ -10,6 +10,7 @@ public class Product
     public int QuantityOnHand { get; set; }      // What's in the yard right now.
     public int ReorderLevel { get; set; }        // At or below this, it's time to reorder.
     public string Supplier { get; set; } = "";           // Who we buy it from.
+    public int WeightLbs { get; set; }           // Weight of ONE unit, used to work out truck loads.
 
     // A calculated value: not stored in the database, worked out each time.
     public bool NeedsReorder => QuantityOnHand <= ReorderLevel;
