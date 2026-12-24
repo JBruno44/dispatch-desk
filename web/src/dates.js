@@ -37,3 +37,8 @@ export function parseIso(iso) {
 export function prettyDate(iso) {
   return parseIso(iso).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
 }
+
+// "2026-12-21" -> "Monday, December 21, 2026"
+export function longDate(iso) {
+  return parseIso(iso).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
+}

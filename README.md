@@ -12,11 +12,14 @@ I work as a dispatcher at a supplier that delivers concrete block, lintels, reba
 - **Automatic scheduling.** Each order goes on the first truck with enough weight capacity left on the requested day. If every truck is full, or the day is a weekend, it moves to the next weekday that has room, and the board shows that it was moved.
 - **Stock checks.** An order is refused if the yard doesn't have enough of a material. Scheduling takes the material out of stock; cancelling puts it back.
 - **Daily board.** One column per truck with a load bar, its stops and what's on each one.
+- **Driver logs.** A printable route sheet for each truck and day: a load list for the yard crew (each material totalled across every stop, with a checkbox), then the numbered stops with addresses, items and a line for the customer to sign.
 - **Yard inventory.** Stock levels, reorder points, suppliers, and quick count corrections after a yard walk.
 
 | New order | Yard inventory |
 |---|---|
 | ![Order form with two materials and an estimated weight](docs/new-order.jpg) | ![Inventory table with reorder flags](docs/inventory.jpg) |
+
+![Driver log for Truck 1: a load list with checkboxes, then three numbered stops with signature lines](docs/driver-log.jpg)
 
 ## How it's built
 
@@ -30,7 +33,8 @@ web/                      api/Controllers                     api/Migrations
 - **`api/Controllers/`** are thin: they turn HTTP requests into calls to the service and return JSON.
 - **`api/Models/`** define the tables: `Product`, `Truck`, `Order` and `OrderLine` (one order has many lines).
 - **`api/Migrations/`** are Entity Framework Core migrations, applied automatically when the API starts. The app uses SQLite for development; switching to SQL Server is a one-line change in `Program.cs` plus a connection string.
-- **`tests/`** has xUnit tests for the scheduling rules, run against a fresh in-memory SQLite database with a fixed clock so results don't depend on today's date.
+- **`api/Services/DriverLogService.cs`** builds a truck's route sheet for a day: its stops in booking order and the load list.
+- **`tests/`** has xUnit tests for the scheduling rules and the driver logs, run against a fresh in-memory SQLite database with a fixed clock so results don't depend on today's date.
 
 ## Run it locally
 
@@ -55,7 +59,7 @@ dotnet test
 
 ## Next steps
 
-- Printable driver logs (route sheets) for each truck and day
+- Reorder stops on a driver log to match the route
 - Mark deliveries as delivered from the board
 - Move orders between trucks by hand
 

@@ -20,6 +20,7 @@ builder.Services.AddDbContext<DispatchContext>(options =>
 // The scheduling rules, and the clock they use (tests swap in a fake one).
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<SchedulingService>();
+builder.Services.AddScoped<DriverLogService>();
 
 var app = builder.Build();
 

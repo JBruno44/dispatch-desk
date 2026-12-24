@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { addDeliveryDays, prettyDate } from './dates.js'
 
 // The daily board: one column per truck, showing its load and its stops for the chosen day.
-export default function Board({ date, setDate }) {
+export default function Board({ date, setDate, onOpenLog }) {
   const [trucks, setTrucks] = useState([])
   const [orders, setOrders] = useState([])
   const [error, setError] = useState('')
@@ -51,7 +51,10 @@ export default function Board({ date, setDate }) {
           const pct = Math.min(100, Math.round((t.loadLbs / t.capacityLbs) * 100))
           return (
             <div className="truck" key={t.id}>
-              <h3>{t.name}</h3>
+              <div className="truck-head">
+                <h3>{t.name}</h3>
+                <button className="plain small" onClick={() => onOpenLog(t.id)}>Driver log</button>
+              </div>
               <div className="load">
                 <div className="bar"><div className={pct > 90 ? 'fill full' : 'fill'} style={{ width: `${pct}%` }} /></div>
                 <span>{t.loadLbs.toLocaleString()} / {t.capacityLbs.toLocaleString()} lbs · {stops.length} {stops.length === 1 ? 'stop' : 'stops'}</span>

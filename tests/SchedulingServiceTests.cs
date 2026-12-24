@@ -148,11 +148,4 @@ public class SchedulingServiceTests : IDisposable
         var next = await _scheduler.ScheduleAsync(BlockOrder(600));
         Assert.Equal(1, next.Order!.TruckId);
     }
-
-    // A clock stuck on one date, so the tests give the same answer every day.
-    private class FixedClock(DateOnly date) : TimeProvider
-    {
-        public override DateTimeOffset GetUtcNow() => new(date.ToDateTime(new TimeOnly(12, 0)), TimeSpan.Zero);
-        public override TimeZoneInfo LocalTimeZone => TimeZoneInfo.Utc;
-    }
 }
